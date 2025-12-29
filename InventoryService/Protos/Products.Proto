@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+option csharp_namespace = "StockService";
+
+import "google/protobuf/empty.proto";
+
+service StockGrpc {
+    rpc GetProductStock (ProductStockRequest) returns (ProductStockResponse);
+    rpc SubtractFromStock (SubtractFromStockRequest) returns (google.protobuf.Empty);
+}
+
+message ProductStockRequest {
+    int32 productId = 1;
+    int32 stockQuantity = 2;
+}
+
+message ProductStockResponse{
+    bool  isInStock = 1;
+}   
+
+message SubtractFromStockRequest {
+    int32 productId = 1;
+    int32 stockQuantity = 2;
+    double price = 3;
+}
+
+
+
