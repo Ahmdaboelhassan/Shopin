@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+option csharp_namespace = "InventoryProtoBuf";
+
+service InventoryProtoService {
+    rpc GetStock (ProductStockRequest) returns (Result); 
+    rpc SubtractRangeFromStock (SubtractFromStockRequest) returns (Result);
+}
+
+message ProductStockRequest {
+    int32 productId = 2;
+    double stockQuantity = 3;
+}
+
+message SubtractFromStockRequest {
+    repeated Item items = 1;
+    
+    message Item {
+        int32 productId = 1;
+        double stockQuantity = 2;
+        double price = 3;
+    }
+}
+
+
+message Result {
+  bool is_succeeded = 1;
+  Message message = 2;
+}
+
+message Message {
+  MessageType type = 1;
+  string content = 2;
+}
+
+enum MessageType {
+  UNSPECIFIED = 0;
+  INFO = 1;
+  WARNING = 2;
+  ERROR = 3;
+}
