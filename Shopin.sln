@@ -1,12 +1,30 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.3.11222.16 d18.3
+VisualStudioVersion = 18.3.11222.16
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inventory", "Inventory\Inventory.csproj", "{091578C1-6C28-3185-2839-F0C07C55C3F2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Notification", "Notification\Notification.csproj", "{CF9FD0F0-B9C2-54C6-189B-77AA3D46F4C2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Order", "Order\Order.csproj", "{6BCC5D4C-DCFD-F350-0302-6CEEC93FCB6D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Kubernetes", "Kubernetes", "{FD6D08E0-FB1B-4065-863B-254EC1234ADB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inventory", "Inventory", "{14FCA642-C012-41AF-A700-27F1E9113F3F}"
+	ProjectSection(SolutionItems) = preProject
+		inventory-local-pvc.yaml = inventory-local-pvc.yaml
+		inventory-deploy.yaml = inventory-deploy.yaml
+		Inventory-nodeport.yaml = Inventory-nodeport.yaml
+		mssql-inventory-deploy.yaml = mssql-inventory-deploy.yaml
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Orders", "Orders", "{8DE39B1F-4CCF-4A4B-8A97-F84C69FA17F9}"
+	ProjectSection(SolutionItems) = preProject
+		mssql-order-deploy.yaml = mssql-order-deploy.yaml
+		order-deploy.yaml = order-deploy.yaml
+		order-local-pvc.yaml = order-local-pvc.yaml
+		order-nodeport.yaml = order-nodeport.yaml
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,6 +47,10 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{14FCA642-C012-41AF-A700-27F1E9113F3F} = {FD6D08E0-FB1B-4065-863B-254EC1234ADB}
+		{8DE39B1F-4CCF-4A4B-8A97-F84C69FA17F9} = {FD6D08E0-FB1B-4065-863B-254EC1234ADB}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {75FCEE71-85AE-417C-BD3E-C8D280B409EF}

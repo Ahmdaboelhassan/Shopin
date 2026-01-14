@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shopin-order-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shopin-order-service
+  template:
+    metadata:
+      labels:
+        app: shopin-order-service
+    spec:
+      containers:
+        - name: shopin-order-service
+          image: ahmedaboelhassan/shopin-order-service:latest
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shopin-order-clusterip
+spec:
+  type: ClusterIP
+  selector:
+    app: shopin-order-service
+  ports:
+    - name: shopin-order-service
+      protocol: TCP
+      port: 80
+      targetPort: 80
